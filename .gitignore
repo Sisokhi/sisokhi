@@ -1,0 +1,7 @@
+# Ignore large data and model files
+*.pkl
+*.zip
+*.csv
+outputs/
+data/
+model/

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Sistem Prediksi Kelelahan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Sistem Prediksi Kelelahan (Wearable + Machine Learning)</h1>
+        <div class="subtitle">
+          Masukkan <b>fitur statistik</b> (rata-rata & standar deviasi) dari sinyal fisiologis wearable untuk memperoleh prediksi
+          <b>Fatigue / Non-Fatigue</b>.
+        </div>
+        <div class="badges">
+          <span class="badge">EDA</span>
+          <span class="badge">BVP</span>
+          <span class="badge">Suhu Kulit</span>
+          <span class="badge">Akselerometer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT: FORM -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>Input Fitur</h2>
+          <p>Gunakan tombol auto-fill untuk demo cepat dari <b>outputs/wesad_features.csv</b>, atau isi manual.</p>
+        </div>
+        <div class="card-bd">
+
+          <div class="actions">
+            <a class="btn btn-primary" href="/sample">⚡ Auto-fill acak</a>
+            <a class="btn" href="/sample?cls=0">📌 Auto-fill Non-Fatigue</a>
+            <a class="btn" href="/sample?cls=1">🎯 Auto-fill Fatigue</a>
+            <button class="btn btn-ghost btn-danger" type="button" id="btnClear">🧹 Hapus semua</button>
+          </div>
+
+          {% if sample_meta %}
+            <div class="small">
+              Contoh diambil dari dataset:
+              {% if sample_meta.subject %} Subject <b>{{ sample_meta.subject }}</b>{% endif %}
+              {% if sample_meta.label_fatigue is not none %} • Label_fatigue <b>{{ sample_meta.label_fatigue }}</b>{% endif %}
+            </div>
+          {% endif %}
+
+          <div class="note" style="margin-top:12px;">
+            <b>Catatan input:</b>
+            <ul>
+              <li>Nilai berasal dari <b>hasil ekstraksi window</b> WESAD (misal window 60 detik).</li>
+              <li>Satuan ditulis sebagai referensi; skala dapat berbeda tergantung sensor/preprocessing.</li>
+              <li>Gunakan titik <code>.</code> untuk desimal.</li>
+            </ul>
+          </div>
+
+          <form id="predictForm" action="/predict" method="post" style="margin-top:14px;">
+            <div class="form-grid">
+              <div class="field">
+                <label>EDA Mean <span class="meta">eda_mean • µS</span></label>
+                <input name="eda_mean" type="number" step="any" required value="{{ defaults['eda_mean'] if defaults else '' }}">
+                <div class="help">Rata-rata aktivitas elektrodermal (konduktivitas kulit).</div>
+              </div>
+
+              <div class="field">
+                <label>EDA Std <span class="meta">eda_std • µS</span></label>
+                <input name="eda_std" type="number" step="any" required value="{{ defaults['eda_std'] if defaults else '' }}">
+                <div class="help">Variasi/fluktuasi EDA pada window.</div>
+              </div>
+
+              <div class="field">
+                <label>Temp Mean <span class="meta">temp_mean • °C</span></label>
+                <input name="temp_mean" type="number" step="any" required value="{{ defaults['temp_mean'] if defaults else '' }}">
+                <div class="help">Rata-rata suhu kulit.</div>
+              </div>
+
+              <div class="field">
+                <label>Temp Std <span class="meta">temp_std • °C</span></label>
+                <input name="temp_std" type="number" step="any" required value="{{ defaults['temp_std'] if defaults else '' }}">
+                <div class="help">Fluktuasi suhu kulit.</div>
+              </div>
+
+              <div class="field">
+                <label>BVP Mean <span class="meta">bvp_mean • relatif</span></label>
+                <input name="bvp_mean" type="number" step="any" required value="{{ defaults['bvp_mean'] if defaults else '' }}">
+                <div class="help">Rata-rata blood volume pulse (proxy detak jantung).</div>
+              </div>
+
+              <div class="field">
+                <label>BVP Std <span class="meta">bvp_std • relatif</span></label>
+                <input name="bvp_std" type="number" step="any" required value="{{ defaults['bvp_std'] if defaults else '' }}">
+                <div class="help">Variasi BVP pada window.</div>
+              </div>
+
+              <div class="field">
+                <label>ACC Mag Mean <span class="meta">acc_mag_mean • g</span></label>
+                <input name="acc_mag_mean" type="number" step="any" required value="{{ defaults['acc_mag_mean'] if defaults else '' }}">
+                <div class="help">Rata-rata intensitas aktivitas gerak (magnitudo akselerasi).</div>
+              </div>
+
+              <div class="field">
+                <label>ACC Mag Std <span class="meta">acc_mag_std • g</span></label>
+                <input name="acc_mag_std" type="number" step="any" required value="{{ defaults['acc_mag_std'] if defaults else '' }}">
+                <div class="help">Variasi intensitas gerak pada window.</div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="btnPredict" type="submit">Prediksi</button>
+              <button class="btn" id="btnReset" type="button">Reset Form</button>
+            </div>
+
+            <div class="keterbatasan">
+              <details>
+                <summary>Informasi keterbatasan sistem</summary>
+                <ul>
+                  <li>Prediksi berbasis fitur statistik (mean & std), bukan pemrosesan sinyal mentah end-to-end.</li>
+                  <li>Label “Fatigue” adalah <b>proxy</b> dari kondisi “stress” pada WESAD (bukan diagnosis klinis).</li>
+                  <li>Model dilatih dari data lab WESAD; performa kondisi nyata dapat berbeda.</li>
+                  <li>Data tidak seimbang (imbalance), sehingga perlu melihat precision/recall/F1.</li>
+                </ul>
+              </details>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT: SIDE INFO -->
+      <div class="side-box">
+        <div class="card">
+          <div class="card-hd">
+            <h2>Petunjuk Demo Cepat</h2>
+            <p>Rekomendasi alur demo untuk penguji.</p>
+          </div>
+          <div class="card-bd">
+            <ol style="margin:0 0 0 18px; color: var(--muted); line-height:1.6;">
+              <li>Klik <b>Auto-fill Fatigue</b> → klik <b>Prediksi</b>.</li>
+              <li>Klik <b>Reset Form</b>.</li>
+              <li>Klik <b>Auto-fill Non-Fatigue</b> → klik <b>Prediksi</b>.</li>
+              <li>Tunjukkan probabilitas di halaman hasil.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <h2>Makna Fitur</h2>
+            <p>Ringkasan variabel untuk membantu penjelasan sidang.</p>
+          </div>
+          <div class="card-bd">
+            <div class="note">
+              <ul>
+                <li><b>EDA</b>: aktivitas elektrodermal (konduktivitas kulit) terkait stres/kelelahan.</li>
+                <li><b>BVP</b>: denyut volume darah (proxy detak jantung).</li>
+                <li><b>Temp</b>: suhu kulit.</li>
+                <li><b>ACC</b>: intensitas gerak (magnitudo akselerasi).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">
+    <div class="t-title">Info</div>
+    <div class="t-msg">...</div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

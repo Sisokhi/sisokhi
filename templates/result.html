@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hasil Prediksi</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; max-width: 900px; }
+    .card { padding: 16px; border: 1px solid #ddd; border-radius: 12px; }
+    .big { font-size: 22px; margin: 0; }
+    .sub { color: #555; margin-top: 8px; line-height: 1.4; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    td { padding: 8px; border-bottom: 1px solid #eee; }
+    .btn { display:inline-block; margin-top: 14px; padding: 10px 14px; background:#111; color:#fff; text-decoration:none; border-radius: 10px;}
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .box { background:#f7f7f7; border:1px solid #eee; padding:12px; border-radius: 10px; margin-top: 12px; }
+    ul { margin: 8px 0 0 18px; }
+  </style>
+</head>
+<body>
+  <h1>Hasil Prediksi</h1>
+
+  <div class="card">
+    <p class="big"><b>Status Prediksi:</b> {{ prediction }}</p>
+
+    {% if prob is not none %}
+      <p class="sub"><b>Probabilitas Fatigue (kelas 1):</b> {{ "%.4f"|format(prob) }}</p>
+      <div class="box">
+        <b>Interpretasi cepat:</b>
+        <ul>
+          <li>Semakin mendekati 1 → model semakin yakin bahwa input termasuk <b>Fatigue</b>.</li>
+          <li>Semakin mendekati 0 → model semakin yakin bahwa input termasuk <b>Non-Fatigue</b>.</li>
+          <li>Probabilitas adalah keyakinan model, bukan kepastian medis.</li>
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if details %}
+      <h3>Detail Input Fitur</h3>
+      <table>
+        {% for k, v in details.items() %}
+          <tr>
+            <td class="mono">{{ k }}</td>
+            <td>
+              {% if v is string %}
+                {{ v }}
+              {% else %}
+                {{ "%.6f"|format(v) }}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% endif %}
+
+    {% if notes and notes|length > 0 %}
+      <div class="box">
+        <b>Catatan penting (untuk laporan & sidang):</b>
+        <ul>
+          {% for n in notes %}
+            <li>{{ n }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <a class="btn" href="/">Kembali</a>
+  </div>
+</body>
+</html>

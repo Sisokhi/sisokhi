@@ -1,18 +1,72 @@
-# Sisokhi Project
+# 👋 Halo, saya Sisokhi
 
-## The Story of Claude Code
+> **Pengembang Perangkat Lunak yang Passionate**
 
-Once upon a time, there was a developer named Alex who struggled with repetitive coding tasks.
-One day, Alex discovered Claude Code—an AI-powered assistant that understood context and intention.
-With a single command, Claude could explore vast codebases and pinpoint exact issues in seconds.
-Alex started building features faster, delegating tedious refactoring to Claude while focusing on design.
-Claude asked clarifying questions when uncertain, respecting Alex's judgment on architectural decisions.
-Together, they caught bugs before they shipped, wrote secure code without vulnerabilities, and stayed true to the codebase style.
-As months passed, Alex's team grew more productive, shipping features with confidence and less burnout.
-They learned that Claude wasn't just a tool—it was a thought partner, amplifying human creativity.
-From complex migrations to debugging edge cases, Claude was there, tireless and thoughtful.
-And thus, Alex's project flourished, a testament to human-AI collaboration done right.
+---
 
-## About This Project
+## 🚀 Tentang Saya
 
-Sisokhi is a Flask-based web application demonstrating integration with Claude Code for enhanced development workflows.
+Saya adalah seorang pengembang perangkat lunak yang berdedikasi dengan passion untuk menciptakan solusi inovatif dan scalable. Dengan keahlian dalam berbagai teknologi modern, saya fokus pada pengembangan aplikasi yang tidak hanya fungsional tetapi juga user-friendly dan efisien.
+
+### 🎯 Fokus Utama
+- **🤖 Artificial Intelligence & Machine Learning** - Mengintegrasikan AI untuk meningkatkan pengalaman pengguna
+- **🌐 Multi-Platform Development** - Membangun aplikasi yang berjalan seamless di berbagai platform (web, mobile, desktop)
+- **💡 Cloud-Native Solutions** - Merancang sistem yang scalable dan reliable
+
+---
+
+## 💻 Teknologi yang Saya Kuasai
+
+### **Languages**
+```
+┌─────────────┬─────────────┬─────────────┐
+│   Java      │   Python    │ JavaScript  │
+└─────────────┴─────────────┴─────────────┘
+```
+
+### **Web Development**
+| Frontend | Backend | Database |
+|----------|---------|----------|
+| HTML     | Flask   | SQL      |
+| CSS      | Django  | MongoDB  |
+| React    | FastAPI | Firebase |
+
+### **Specializations**
+- ✅ Object-Oriented Programming (OOP)
+- ✅ RESTful API Development
+- ✅ Responsive Web Design
+- ✅ AI Model Integration
+- ✅ Database Design & Optimization
+- ✅ Version Control (Git)
+
+---
+
+## 📊 Statistik Pengembang
+```
+Years of Experience  : 3+ years
+Projects Completed   : 15+
+Open Source Contrib  : Active
+Learning Focus       : AI & ML
+```
+
+---
+
+## 🔗 Mari Terhubung
+- 📧 Email: sisokhihia93@gmail.com
+- 💼 LinkedIn: [Sisokhi]
+- 🐙 GitHub: [@Sisokhi](https://github.com/Sisokhi)
+
+---
+
+## 📌 Repository Highlights
+
+Jelajahi beberapa proyek terbaik saya yang menampilkan keahlian dalam:
+- **Full-Stack Development** - Aplikasi end-to-end dengan modern tech stack
+- **AI Integration** - Machine Learning dan AI implementation
+- **Multi-Platform Apps** - Cross-platform solutions
+
+---
+
+**"Code is poetry written in logic"** 💻✨
+
+*Last Updated: June 2024*
